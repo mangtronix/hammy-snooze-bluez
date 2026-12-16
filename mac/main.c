@@ -42,11 +42,11 @@ static const int8_t KEYMAP[6][11] = {
     {-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1},
 };
 
-static void leds_to_planes(const uint8_t level[HAMMY_NKEYS], int play_red, rfm_leds_t *l)
+static void leds_to_planes(const uint8_t level[HAMMY_NKEYS], int play, rfm_leds_t *l)
 {
     memset(l, 0, sizeof(*l));
-    if (play_red)                     /* PLAY (id 12, row 2, column 10): lit while the beat is stopped */
-        l->lit[10] |= 1u << 2;
+    if (play)                         /* PLAY's green LED: steady while the band plays, a slow pulse while it waits */
+        l->flags |= RFM_LEDS_F_PLAY_GREEN;
     for (int r = 0; r < 6; r++)
         for (int c = 0; c < 11; c++) {
             int id = KEYMAP[r][c];
@@ -97,7 +97,7 @@ static void refresh(app_t *a)
         a->lcd_be[i] = (uint16_t)((a->lcd[i] >> 8) | (a->lcd[i] << 8));
     if (a->s) {
         rfm_leds_t l;
-        leds_to_planes(a->leds, !a->seen.playing, &l);
+        leds_to_planes(a->leds, hammy_play_light(&a->seen), &l);
         rfm_session_set_frame(a->s, a->lcd_be);
         rfm_session_set_leds(a->s, &l);
     }
@@ -229,7 +229,7 @@ static int fake_test(app_t *a)
     }
     const rfm_leds_t *ul = rfm_fake_leds(fl.fake);
     rfm_leds_t want;
-    leds_to_planes(a->leds, !a->seen.playing, &want);
+    leds_to_planes(a->leds, hammy_play_light(&a->seen), &want);
     int chord = !strcmp(hammy_chord_name(&a->h, a->h.chord), "Bb9");
     int screen = memcmp(rfm_fake_panel(fl.fake), a->lcd_be, sizeof a->lcd_be) == 0;
     int leds = ul && rfm_leds_equal(ul, &want);

@@ -282,6 +282,28 @@ int main(int argc, char **argv)
     hammy_button(&h, HAMMY_BTN_HOME, 1);
     CHECK(h.key == 0 && !h.minor, "HOME did not go back to C major");
 
+    /* PLAY's light: a slow pulse while stopped (a second lit, a second dim), steady while the band plays */
+    {
+        hammy_t p;
+        int on = 0, turns = 0, was;
+        hammy_init(&p);
+        was = hammy_play_light(&p);
+        CHECK(was, "PLAY is not lit at the start");
+        for (int i = 0; i < 80; i++) {            /* 8 s */
+            hammy_audio(&p, NULL, HAMMY_RATE / 10);
+            on += hammy_play_light(&p);
+            turns += hammy_play_light(&p) != was;
+            was = hammy_play_light(&p);
+        }
+        CHECK(on > 35 && on < 45 && turns >= 7 && turns <= 8, "stopped: PLAY is lit %d of 80, %d turns", on, turns);
+        hammy_button(&p, HAMMY_BTN_PLAY, 1);
+        hammy_button(&p, HAMMY_BTN_PLAY, 0);
+        for (int i = 0; i < 40; i++) {
+            hammy_audio(&p, NULL, HAMMY_RATE / 10);
+            CHECK(hammy_play_light(&p), "PLAY's light is not steady while the band plays");
+        }
+    }
+
     /* stopped: a next chord is suggested and its key blinks; a chord outside the loop finds its way back in */
     hammy_init(&h);
     CHECK(hammy_next_chord(&h) == 9, "stopped on Cmaj9 suggests %d, not Am9", hammy_next_chord(&h));

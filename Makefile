@@ -1,7 +1,7 @@
 # Hammy Snooze Bluez. `make help` lists the targets.
 .PHONY: help venv base test shots serve site firmware release mac-build mac mac-device mac-test clean
 PORT ?= 8017
-VERSION ?= 0.1
+VERSION ?= 0.2
 FWPY := $(CURDIR)/tools/fwpython
 CC ?= cc
 

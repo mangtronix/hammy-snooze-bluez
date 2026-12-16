@@ -23,6 +23,11 @@
 .lit .keyface.black { fill: var(--panel-lit-black); }
 .dim .keyface.white { fill: var(--panel-dim-white); }
 .dim .keyface.black { fill: var(--panel-dim-black); }
+.play .btnface { transition: fill .7s ease-in-out; }                      /* PLAY: green, a slow pulse while stopped */
+.play.lit .btnface { fill: #5fd08c; }
+.play.lit text.btn { fill: #12452a; }
+.play.dim .btnface { fill: #d5eedd; }
+@media (prefers-reduced-motion: reduce) { .play .btnface { transition: none; } }
 .held .btnface, .held .keyface { stroke: #b02e68; }
 .latched .btnface, .latched .keyface { stroke: #8a3ffc; }
 .start { background: rgba(255, 226, 236, .55); }

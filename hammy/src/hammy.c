@@ -526,6 +526,8 @@ int hammy_next_blink(const hammy_t *h)
     return h->playing ? h->step / 4 & 1 : h->anim / 4 & 1;     /* with the beat; stopped, once a second */
 }
 
+int hammy_play_light(const hammy_t *h) { return h->playing || !(h->anim / 8 & 1); }     /* a second lit, a second dim */
+
 int hammy_next_chord(const hammy_t *h)
 {
     int led = h->keys & ((1u << HAMMY_CHORD_KEYS) - 1) ? h->lead_bars : h->lead_bars - 1;   /* as band_step will */

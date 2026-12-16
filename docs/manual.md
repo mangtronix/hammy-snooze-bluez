@@ -7,7 +7,7 @@ firmware for the FM-1, and the same code plays in a browser.
 
 ![The first preset, nap time](img/asleep.png) ![Playing: notes and hearts float up](img/playing.png) ![The midnight bluez preset](img/preset-midnight-bluez.png)
 
-It starts quiet, with the PLAY button lit (red on the FM-1): press PLAY to
+It starts quiet, with the PLAY button slowly pulsing green: press PLAY to
 start the band. Hold one of the low twelve keys for a chord, and play the high
 keys over it.
 
@@ -30,7 +30,7 @@ The second column is the computer keyboard, in the browser.
 | SEL | | The key: shows it; SEL again changes major / minor; a chord key then sets it |
 | ARP | | Next look for the screen |
 | FX | | Next effect |
-| PLAY | Space | Band on / off. It is off at the start, and the button is lit while it is off |
+| PLAY | Space | Band on / off. The button pulses green while it is off, and stays green while it plays |
 | OCT- / OCT+ | `-` `=` | Note keys an octave down / up |
 | HOME | Esc | Back to the first preset and C major |
 | MASTER | | Volume |

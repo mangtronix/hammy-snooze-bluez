@@ -130,6 +130,8 @@ void hammy_midi(hammy_t *h, const uint8_t *msg, int n);
 /* output */
 void hammy_draw(const hammy_t *h, uint16_t *lcd);        /* 240x240 RGB565, host byte order */
 void hammy_leds(const hammy_t *h, uint8_t level[HAMMY_NKEYS]);   /* 0 off .. 255 lit */
+int hammy_play_light(const hammy_t *h);                  /* PLAY's green light: 1 lit, 0 dim; steady while the band
+                                                          * plays, a slow pulse while it waits for PLAY */
 /* Makes sound and advances the clock (the beat and the animation run from here): call it steadily, with stereo NULL
  * to advance time without wanting the samples. */
 void hammy_audio(hammy_t *h, int16_t *stereo, int frames);

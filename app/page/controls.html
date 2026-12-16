@@ -68,7 +68,7 @@
    ["ENV", "hamster", "", "The hamster sleeps"], ["LFO", "chicken", "", "The chicken sleeps"],
    ["EDIT", "bunny", "", "The bunny sleeps"], ["GLO", "kitty", "", "The kitty sleeps"],
    ["HOME", "reset", "esc", "Back to the first preset and C major"], ["SAVE"], ["ARP", "outfit", "", "Next outfit and scene"],
-   ["SEQ"], ["PLAY", "band", "space", "Band on or off. Lit while the band is off"], ["REC"],
+   ["SEQ"], ["PLAY", "band", "space", "Band on or off. Pulses green while the band waits, steady green while it plays"], ["REC"],
   ].forEach(([name, what, key, words], i) => bt(560 + (i % 6) * 69.5, 206 + (i > 5 ? 74 : 0), 63, name, what, key, words));
 
   // the keys: the low twelve are chords (here in C major, where it starts), the rest notes

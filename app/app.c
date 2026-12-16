@@ -159,8 +159,11 @@ static void lights(void)
         else if (lv[k])
             dim |= 1u << k;
     }
-    /* buttons: a held one lit, the rest glowing; PLAY is red while the beat is stopped */
-    plat_lights(in.btn | (hm.playing ? 0u : 1u << B_PLAY), lit, (1u << NB) - 1u, dim, 1);
+    /* buttons: a held one lit, the rest glowing. PLAY uses its green LED, never the red one, which means recording on
+     * other gear: steady while the band plays, a slow pulse while it waits */
+    k = ((1u << NB) - 1u) & ~(1u << B_PLAY);
+    plat_lights((in.btn & k) | (hammy_play_light(&hm) || in.btn >> B_PLAY & 1u ? LED_PLAY_GREEN : 0u), lit,
+                k | LED_PLAY_GREEN, dim, 1);
     plat_lights_mid(0, mid);
 }
 
@@ -253,8 +256,8 @@ int app_expect(const char *what, int *got)
         *got = hm.key_pick > 0;
     else if (!strcmp(what, "playing"))
         *got = hm.playing;
-    else if (!strcmp(what, "play_red"))
-        *got = !hm.playing;
+    else if (!strcmp(what, "play_light"))
+        *got = hammy_play_light(&hm);
     else if (!strcmp(what, "bars"))
         *got = hm.bar;
     else if (!strcmp(what, "underruns"))

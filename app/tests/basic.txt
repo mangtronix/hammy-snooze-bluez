@@ -5,12 +5,11 @@
 wait 1500
 shot boot.png
 expect playing 0
-expect play_red 1
 leds
 tap PLAY
 wait 300
 expect playing 1
-expect play_red 0
+expect play_light 1
 expect chord 0
 expect preset 0
 master 3000

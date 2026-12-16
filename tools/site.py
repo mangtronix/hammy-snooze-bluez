@@ -54,6 +54,10 @@ put('<label class="keys">', '<label class="keys" hidden>')
 put('<span class="cpu" id="cpu">', '<span class="cpu" id="cpu" hidden>')
 put('<button id="reset" type="button" aria', '<button id="reset" type="button" hidden aria')
 put("if (prefs.shortcuts === false) shortcuts.checked = false;\n", "")
+# PLAY lights green, as on the FM-1 (pink.css)
+put("function drawLights(b, k, db = 0, dk = 0) {",
+    'Object.values(buttons).find((b) => b.bit === BTN.PLAY).g.classList.add("play");\n'
+    "function drawLights(b, k, db = 0, dk = 0) {")
 # the computer keyboard: two rows of a piano from F, as in mac/main.c (z s x d c ... the chords, q 2 w 3 e ... the notes)
 put(""""qwertyui".split("").forEach((c, i) => KEYMAP["Key" + c.toUpperCase()] = { key: WHITE_K[i] });
 "asdfghjk".split("").forEach((c, i) => KEYMAP["Key" + c.toUpperCase()] = { key: WHITE_K[8 + i] });
