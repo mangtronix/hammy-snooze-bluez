@@ -108,6 +108,7 @@ shutil.copyfile(em / "system/lib/libc/musl/COPYRIGHT", SITE / "licenses/musl.txt
 if VERSION:
     import installer
     installer.make(SITE, VERSION)
+shutil.copytree(ROOT / "app/web/words", SITE / "words")      # the link the firmware gives a screen reader
 (SITE / ".nojekyll").write_text("")
 size = sum(f.stat().st_size for f in SITE.rglob("*") if f.is_file())
 print(f"site     {SITE}  ({size // 1024} KB)")
