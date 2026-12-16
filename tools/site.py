@@ -54,6 +54,9 @@ put('<label class="keys">', '<label class="keys" hidden>')
 put('<span class="cpu" id="cpu">', '<span class="cpu" id="cpu" hidden>')
 put('<button id="reset" type="button" aria', '<button id="reset" type="button" hidden aria')
 put("if (prefs.shortcuts === false) shortcuts.checked = false;\n", "")
+# Hammy's names on the knobs and buttons
+put("const knobs = panel.knobs, buttons = panel.buttonsByLabel, keys = panel.keys;\n",
+    "const knobs = panel.knobs, buttons = panel.buttonsByLabel, keys = panel.keys;\n" + (PAGE / "labels.js").read_text())
 # PLAY lights green, as on the FM-1 (pink.css)
 put("function drawLights(b, k, db = 0, dk = 0) {",
     'Object.values(buttons).find((b) => b.bit === BTN.PLAY).g.classList.add("play");\n'
@@ -68,8 +71,18 @@ KeyZ: { btn: BTN["OCT-"] }, KeyX: { btn: BTN["OCT+"] } });
 """, """[..."zxcvbnmqwertyuio"].forEach((c, i) => KEYMAP["Key" + c.toUpperCase()] = { key: WHITE_K[i] });
 [..."sdfhj"].forEach((c, i) => KEYMAP["Key" + c.toUpperCase()] = { key: BLACK_K[i] });
 [..."234679"].forEach((c, i) => KEYMAP["Digit" + c] = { key: BLACK_K[5 + i] });
-Object.assign(KEYMAP, { Space: { btn: BTN.PLAY }, Escape: { btn: BTN.HOME }, \
+Object.assign(KEYMAP, { Space: { btn: BTN.PLAY }, KeyK: { btn: BTN.SEL }, Escape: { btn: BTN.HOME }, \
 Minus: { btn: BTN["OCT-"] }, Equal: { btn: BTN["OCT+"] } });
+""")
+# a quick click or tap lasts as long as a quick key press (50 ms), or the firmware can miss it
+put('    btnHeldBy.set("p" + e.pointerId, b.bit);\n',
+    '    btnHeldBy.set("p" + e.pointerId, b.bit);\n    downAt.set("p" + e.pointerId, performance.now());\n')
+put('    keyHeldBy.set("p" + e.pointerId, i);\n',
+    '    keyHeldBy.set("p" + e.pointerId, i);\n    downAt.set("p" + e.pointerId, performance.now());\n')
+put("""  const id = "p" + e.pointerId;
+  if (btnHeldBy.delete(id)) syncButtons();
+  if (keyHeldBy.delete(id)) syncKeys();
+""", """  letGo("p" + e.pointerId);
 """)
 # Space is PLAY after a click; on a control reached with Tab it presses that control, as everywhere
 put('c.hit.addEventListener("pointerdown", () => { c.pointerAt = performance.now(); });',

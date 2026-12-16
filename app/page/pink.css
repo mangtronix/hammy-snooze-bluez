@@ -23,6 +23,8 @@
 .lit .keyface.black { fill: var(--panel-lit-black); }
 .dim .keyface.white { fill: var(--panel-dim-white); }
 .dim .keyface.black { fill: var(--panel-dim-black); }
+.fm1 { opacity: .75; }                                                   /* labels.js: the FM-1's own names, small */
+.unused { opacity: .45; }
 .play .btnface { transition: fill .7s ease-in-out; }                      /* PLAY: green, a slow pulse while stopped */
 .play.lit .btnface { fill: #5fd08c; }
 .play.lit text.btn { fill: #12452a; }

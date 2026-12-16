@@ -27,7 +27,7 @@ The second column is the computer keyboard, in the browser.
 | KNOB3 | | Keys: the accompaniment's level (bass, electric piano, twinkle), 0 to 10 |
 | KNOB4 | | Blanket: how muffled everything is, 0 to 10 |
 | ENV, LFO, EDIT, GLO | | Who is asleep: hamster, chicken, bunny, kitty |
-| SEL | | The key: shows it; SEL again changes major / minor; a chord key then sets it |
+| SEL | K | The key: shows it; SEL again changes major / minor; a chord key then sets it |
 | ARP | | Next look for the screen |
 | FX | | Next effect |
 | PLAY | Space | Band on / off. The button pulses green while it is off, and stays green while it plays |

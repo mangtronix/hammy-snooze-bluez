@@ -1,11 +1,11 @@
 <!-- SPDX-License-Identifier: MPL-2.0
      Copyright (C) 2026 Michael Ang -->
 <section class="map" aria-labelledby="map-title">
-  <h2 id="map-title">What everything does</h2>
+  <h2 id="map-title">How to play</h2>
   <p>Press <b>PLAY</b>, hold a <b>chord</b>, and wander over the <b>notes</b>. The small letters are your computer's keyboard.</p>
-  <div class="mapbox"><svg id="map" viewBox="0 0 1000 776" role="img" aria-label="Diagram of the FM-1's controls in Hammy. The list below says the same in words."></svg></div>
-  <details><summary>The same as a list</summary><dl id="maplist"></dl></details>
-  <p class="tips">Drag a knob up or down to turn it. Shift-click a key to hold it.</p>
+  <div class="mapbox"><svg id="map" viewBox="0 0 1000 412" role="img" aria-label="Diagram of the keys: chords on the low twelve, notes on the rest. The list below says the same in words."></svg></div>
+  <details><summary>Every knob, button and key</summary><dl id="maplist"></dl></details>
+  <p class="tips">To change key, press <b>key</b> (or K), then a chord key: no need to hold both. Drag a knob up or down to turn it. Shift-click a key to hold it.</p>
 </section>
 <script>
 (() => {
@@ -28,51 +28,30 @@
       document.querySelector(".devicebox").scrollIntoView({ block: "start" });
   }).observe(document.getElementById("start"), { attributeFilter: ["hidden"] });
 
-  el("rect", { x: 4, y: 4, width: 992, height: 768, rx: 40, class: "m-body" });
+  el("rect", { x: 4, y: 4, width: 992, height: 404, rx: 40, class: "m-body" });
 
-  // knobs: name, what it does, one line more, the list's words
-  [[90, 92, "MASTER", "volume", "", "Volume"],
-   [222, 92, "SELECT", "note sound", "↑ ↓", "Sound of the note keys: music box, dream pulse, e-piano"],
-   [90, 226, "PRESETS", "preset", "changes it all", "Preset: changes everything at once"],
-   [222, 226, "ALGORITHM", "dream", "the band's chords", "Dream: the four chords the band goes round"],
-   [610, 92, "KNOB1", "tempo", "40 to 100", "Tempo, 40 to 100 beats a minute"],
-   [714, 92, "KNOB2", "beats", "drum level", "Beats: how loud the drums are"],
-   [818, 92, "KNOB3", "keys", "band level", "Keys: how loud the bass and piano are"],
-   [922, 92, "KNOB4", "blanket", "muffles it", "Blanket: how muffled everything is"],
-  ].forEach(([x, y, name, what, more, words]) => {
-    say(x, y - 38, name, "m-name");
-    el("circle", { cx: x, cy: y, r: 26, class: "m-ctl" });
-    el("path", { d: `M${x - 11} ${y + 7}A13 13 0 1 1 ${x + 11} ${y + 7}m1 -8l-1 8l-8 -1`, class: "m-turn" });
-    say(x, y + 47, what, "m-what");
-    if (more) say(x, y + 64, more, "m-more");
-    item(name, words);
-  });
+  // the list: every knob and button (labels.js puts these names on the panel), then the keys
+  [["MASTER", "volume", "Volume"],
+   ["SELECT", "instrument", "Sound of the note keys: music box, dream pulse, e-piano"],
+   ["PRESETS", "preset", "Preset: changes everything at once"],
+   ["ALGORITHM", "dream", "Dream: the four chords the band goes round"],
+   ["KNOB1", "tempo", "Tempo, 40 to 100 beats a minute"],
+   ["KNOB2", "beats", "Beats: how loud the drums are"],
+   ["KNOB3", "keys", "Keys: how loud the bass and piano are"],
+   ["KNOB4", "blanket", "Blanket: how muffled everything is"],
+  ].forEach(([name, what, words]) => item(`${what} (${name})`, words));
 
-  // the screen
-  el("rect", { x: 312, y: 40, width: 216, height: 216, rx: 22, class: "m-screen" });
-  say(420, 112, "who is asleep", "m-scr");
-  say(420, 172, "the chord now", "m-scr");
-  say(420, 196, "> the one coming next", "m-scr");
-
-  // buttons: x, y, width, name, what, key, the list's words
-  const bt = (x, y, w, name, what, key, words) => {
-    el("rect", { x, y, width: w, height: 66, rx: 11, class: what ? "m-ctl" : "m-off" });
-    say(x + w / 2, y + 20, name, "m-name");
-    if (what) { say(x + w / 2, y + (key ? 40 : 45), what, "m-what"); item(name, words); }
-    if (key) say(x + w / 2, y + 58, key, "m-kbd");
-  };
-  bt(39, 304, 102, "OCT-", "lower", "-", "Note keys an octave lower");
-  bt(171, 304, 102, "OCT+", "higher", "=", "Note keys an octave higher");
-  [["FX", "effect", "", "Next effect"],
-   ["SEL", "key", "", "The key: press it, then a chord key to choose. Press it twice to change between major and minor"],
-   ["ENV", "hamster", "", "The hamster sleeps"], ["LFO", "chicken", "", "The chicken sleeps"],
+  [["OCT-", "lower", "-", "Note keys an octave lower"], ["OCT+", "higher", "=", "Note keys an octave higher"],
+   ["FX", "effect", "", "Next effect"],
+   ["SEL", "key", "k", "The key: press it and let go, then press a chord key within 5 seconds. Press it twice to change between major and minor"],
+   ["ENV", "hammy", "", "The hamster sleeps"], ["LFO", "chkn", "", "The chicken sleeps"],
    ["EDIT", "bunny", "", "The bunny sleeps"], ["GLO", "kitty", "", "The kitty sleeps"],
-   ["HOME", "reset", "esc", "Back to the first preset and C major"], ["SAVE"], ["ARP", "outfit", "", "Next outfit and scene"],
-   ["SEQ"], ["PLAY", "band", "space", "Band on or off. Pulses green while the band waits, steady green while it plays"], ["REC"],
-  ].forEach(([name, what, key, words], i) => bt(560 + (i % 6) * 69.5, 206 + (i > 5 ? 74 : 0), 63, name, what, key, words));
+   ["HOME", "reset", "esc", "Back to the first preset and C major"], ["ARP", "outfit", "", "Next outfit and scene"],
+   ["PLAY", "band", "space", "Band on or off. Pulses green while the band waits, steady green while it plays"],
+  ].forEach(([name, what, key, words]) => item(`${what} (${name})`, words + (key ? `. Computer key: ${key}` : "")));
 
   // the keys: the low twelve are chords (here in C major, where it starts), the rest notes
-  const X0 = 36, Y0 = 392, PITCH = 58, W = 50;
+  const X0 = 36, Y0 = 32, PITCH = 58, W = 50;
   const WHITE = ["Fmaj9", "G13", "Am9", "Bm7b5", "Cmaj9", "Dm9", "Em7"], WKEY = "zxcvbnmqwertyuio";
   const BLACK = [[0, "F#m7b5"], [1, "Abmaj7"], [2, "Bb9"], [4, "Db9"], [5, "Ebmaj7"], [7], [8], [9], [11], [12], [14]], BKEY = "sdfhj234679";
   el("rect", { x: X0 - 10, y: Y0 - 12, width: PITCH * 7 + 6, height: 368, rx: 18, class: "m-chords" });
