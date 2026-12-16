@@ -34,6 +34,13 @@ def make(site, version):
                     for f in ("fm1ports.js", "fm1pkg.js", "fm1ota.js"))
     meta = json.dumps({"version": version, "product": product, "pkg": f"../firmware/{pkg.name}", "backup": False,
                        "res": None, "boot": None})
+    # English only: without the language button, its code and the Japanese text
+    for pat in (r'  <button type="button" class="lang"[^\n]*\n', r"  ja: \{\n.*?\n  \},\n(?=  en: \{)", r' other: "[^"]*",',
+                r'  \$\("lang"\)\.(?:textContent|lang) = [^\n]*\n', r'\$\("lang"\)\.addEventListener[^\n]*\n',
+                r"(?<=let lang = \"en\";)[^\n]*"):
+        html, n = re.subn(pat, "", html, flags=re.S if "ja:" in pat else 0)
+        if not n:
+            sys.exit(f"installer.py: {pat} is not in fm1-base's installer: has it changed?")
     for key, val in (("RES", ""), ("RES_JA", ""), ("NAME", conf["title"]), ("REPO", conf["repo"]),
                      ("REPO_SHORT", conf["repo"].removeprefix("https://")), ("LICENSE", conf["licence"]),
                      ("CREDITS", " " + conf["credits"])):
@@ -44,6 +51,8 @@ def make(site, version):
         html = html.replace(mark, val)
     if re.search(r"\{\{[A-Z_]+\}\}", html):
         sys.exit("installer.py: something in fm1-base's installer is not filled in")
+    if re.search(r"[\u3040-\u30ff\u4e00-\u9fff]|\"lang\"\)", html):
+        sys.exit("installer.py: some of the other language is left on the install page")
     (site / "install").mkdir()
     (site / "install/index.html").write_text(html, encoding="utf-8")
     (site / "firmware").mkdir()

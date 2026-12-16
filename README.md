@@ -16,10 +16,13 @@ other. Everything else is in the [manual](docs/manual.md).
 
 ## On an FM-1
 
-Hammy runs on a real FM-1, but there is no ready-made package to install yet:
-it still has to be tested going to and from other firmwares. Until then you can
-build it (below). Installing any custom firmware replaces the one on your FM-1,
-so make a backup first and know the way back to M-VAVE's own.
+**[Install the 0.1 beta](https://mangtronix.github.io/hammy-snooze-bluez/install/)**
+over USB, from Chrome or Edge on a computer. It replaces the firmware on your
+FM-1, and what that firmware saved may be lost. The same page puts M-VAVE's own
+firmware back.
+
+Tested on one FM-1, going to and from M-VAVE's V15 and RemoteFM1. Not tested
+yet: FM-1s with the older flash chip, and MIDI on the TRS input.
 
 ## Build it
 
@@ -32,6 +35,7 @@ git clone --recursive https://github.com/mangtronix/hammy-snooze-bluez.git
 | `make venv` | Sets up Python for the builds | Python 3.11 or newer |
 | `make test` | Checks the core, then runs the firmware in a simulator | A C compiler |
 | `make serve` | Builds the website and serves it at <http://localhost:8017> | [Emscripten](https://emscripten.org/) |
+| `make release` | Builds the numbered package for the installer, `app/build/hammy-0.1.fwsc` | The same as `make firmware` |
 | `make firmware` | Builds the FM-1 package, `app/build/hammy.fwsc` | The JieLi toolchain: see [fm1-base](https://github.com/charlesvestal/fm1-base) |
 | `make mac` | Plays Hammy in a window on a Mac | SDL2 (`brew install sdl2`) |
 | `make mac-device` | The same, with an FM-1 running [RemoteFM1](https://github.com/Quixotic7/RemoteFM1) as the panel | SDL2 |
