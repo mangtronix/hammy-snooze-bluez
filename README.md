@@ -16,7 +16,7 @@ other. Everything else is in the [manual](docs/manual.md).
 
 ## On an FM-1
 
-**[Install the 0.1 beta](https://mangtronix.github.io/hammy-snooze-bluez/install/)**
+**[Install the 0.2 beta](https://mangtronix.github.io/hammy-snooze-bluez/install/)**
 over USB, from Chrome or Edge on a computer. It replaces the firmware on your
 FM-1, and what that firmware saved may be lost. The same page puts M-VAVE's own
 firmware back.
