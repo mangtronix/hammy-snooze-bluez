@@ -1,0 +1,9 @@
+{
+  "what": "A lofi lullaby keyboard with a sleeping hamster. Hold a low key for a jazz chord and a soft band follows you; the high keys always fit, so nothing sounds wrong. Play in any key, major or minor, and pick a chicken, a bunny or a kitty if you prefer. For winding down, no theory needed.",
+  "author": "Michael Ang",
+  "kinds": ["chords"],
+  "play": "https://mangtronix.github.io/hammy-snooze-bluez/",
+  "cheat": "https://github.com/mangtronix/hammy-snooze-bluez/blob/main/docs/manual.md",
+  "image": "docs/img/card.png",
+  "color": "#FF7FAE"
+}
