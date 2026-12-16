@@ -33,6 +33,8 @@ git clone --recursive https://github.com/mangtronix/hammy-snooze-bluez.git
 | `make test` | Checks the core, then runs the firmware in a simulator | A C compiler |
 | `make serve` | Builds the website and serves it at <http://localhost:8017> | [Emscripten](https://emscripten.org/) |
 | `make firmware` | Builds the FM-1 package, `app/build/hammy.fwsc` | The JieLi toolchain: see [fm1-base](https://github.com/charlesvestal/fm1-base) |
+| `make mac` | Plays Hammy in a window on a Mac | SDL2 (`brew install sdl2`) |
+| `make mac-device` | The same, with an FM-1 running [RemoteFM1](https://github.com/Quixotic7/RemoteFM1) as the panel | SDL2 |
 
 How it works inside is in [docs/design.md](docs/design.md).
 

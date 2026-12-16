@@ -13,6 +13,10 @@ samples.
 | [Barlow Semi Condensed](https://github.com/jpt/barlow), the website's font and fm1-base's | The Barlow Project Authors | SIL OFL 1.1 |
 | [Emscripten](https://emscripten.org/)'s runtime and musl, in the website's `app.wasm` | The Emscripten authors; Rich Felker and others | MIT |
 
+[RemoteFM1](https://github.com/Quixotic7/RemoteFM1) by Quixotic7 (host library GPL-3.0, protocol MPL-2.0) is
+not in this repository. `make mac` downloads it and builds it into the Mac
+version, so a copy of that program falls under the GPL-3.0.
+
 The source of everything in the website and the firmware is in
 <https://github.com/mangtronix/hammy-snooze-bluez> and its submodules.
 

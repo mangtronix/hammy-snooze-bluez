@@ -15,6 +15,7 @@
 | Core | `hammy/src/hammy.c`, `hammy/include/hammy/hammy.h` | Keys, harmony, the band, the sound. Plain C99, no hardware, integers only |
 | Screen | `hammy/src/draw.c`, `hammy/src/gfx.c` | The picture and the words, as a 240x240 frame |
 | Firmware | `app/` | The core on fm1-base: the FM-1, the simulator and the browser |
+| Mac version | `mac/` | A window, or an FM-1 running RemoteFM1 as the panel |
 | Website | `app/page/`, `tools/site.py` | The pink FM-1, the diagram of the controls and the credits, put on fm1-base's browser page |
 | Checks | `hammy/tests/test_hammy.c`, `app/tests/basic.txt` | Run by `make test`; the first, given a folder, also writes the screens and 30 s of music |
 

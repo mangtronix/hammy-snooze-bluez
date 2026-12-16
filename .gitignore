@@ -8,3 +8,5 @@ build/
 # for firmware hubs, written by every build. Not kept until there is a release: it would claim a screen reader
 # that Hammy does not speak to yet
 /firmware.json
+# RemoteFM1, for the Mac version (tools/fetch-remotefm1.sh)
+/third_party/

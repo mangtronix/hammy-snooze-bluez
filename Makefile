@@ -1,11 +1,11 @@
 # Hammy Snooze Bluez. `make help` lists the targets.
-.PHONY: help venv base test serve site firmware clean
+.PHONY: help venv base test shots serve site firmware mac-build mac mac-device mac-test clean
 PORT ?= 8017
 FWPY := $(CURDIR)/tools/fwpython
 CC ?= cc
 
 help: ## This list
-	@grep -hE '^[a-z]+:.*##' $(MAKEFILE_LIST) | sed 's/:.*## /\t/' | expand -t 12
+	@grep -hE '^[a-z-]+:.*##' $(MAKEFILE_LIST) | sed 's/:.*## /\t/' | expand -t 12
 
 venv: ## Make .venv with what the builds need (Pillow)
 	python3 -m venv .venv
@@ -34,6 +34,22 @@ serve: site ## Build the website and serve it on this computer only
 
 firmware: ## Build the FM-1 package (app/build/hammy.fwsc; needs the JieLi toolchain, see fm1-base's README)
 	cd base && $(FWPY) tools/build.py $(CURDIR)/app
+
+shots: test ## Write the screens and 30 s of the music to build/shots
+	mkdir -p build/shots
+	build/test_hammy build/shots
+
+mac-build:
+	mac/build.sh
+
+mac: mac-build ## Play Hammy in a window on a Mac (z-m chords, q-o notes, Space the band)
+	build/hammy-mac
+
+mac-device: mac-build ## The same, with an FM-1 running RemoteFM1 as the panel
+	build/hammy-mac --device
+
+mac-test: mac-build ## Check the Mac version against RemoteFM1's pretend FM-1
+	build/hammy-mac --fake-test
 
 clean: ## Remove everything built
 	rm -rf build app/build app/web
