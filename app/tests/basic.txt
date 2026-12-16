@@ -1,0 +1,83 @@
+# SPDX-License-Identifier: MPL-2.0
+# Copyright (C) 2026 Michael Ang
+# Hammy on fm1-base's host simulator: boot, the band playing, a chord, a note, each control, the sound steady.
+# Run: make test (pictures and a WAV in app/build/test/)
+wait 1500
+shot boot.png
+expect playing 0
+expect play_red 1
+leds
+tap PLAY
+wait 300
+expect playing 1
+expect play_red 0
+expect chord 0
+expect preset 0
+master 3000
+wav play.wav
+key 5 down
+wait 300
+expect chord 10
+key 19 down
+wait 500
+shot chord.png
+leds
+key 5 up
+key 19 up
+wait 3000
+wavstop
+expect bars >0
+tap LFO
+wait 300
+expect character 1
+shot chicken.png
+tap ARP
+tap ARP
+wait 300
+expect look 2
+reboot
+wait 1500
+expect character 1
+expect look 2
+expect playing 0
+tap PLAY
+wait 300
+tap ARP
+tap ARP
+tap ARP
+wait 300
+expect look 1
+tap FX
+wait 300
+expect fx 1
+tap SEL
+wait 200
+expect key_pick 1
+shot key.png
+leds
+tap SEL
+wait 200
+expect minor 1
+key 4 down
+wait 100
+key 4 up
+wait 300
+expect key 9
+expect minor 1
+expect key_pick 0
+shot a-minor.png
+turn PRESET 1
+wait 600
+expect preset 1
+expect look 3
+expect fx 1
+shot midnight.png
+tap PLAY
+wait 300
+expect playing 0
+tap HOME
+wait 300
+expect preset 0
+expect key 0
+expect minor 0
+expect underruns 0

@@ -1,0 +1,95 @@
+<!-- SPDX-License-Identifier: MPL-2.0
+     Copyright (C) 2026 Michael Ang -->
+<section class="map" aria-labelledby="map-title">
+  <h2 id="map-title">What everything does</h2>
+  <p>Press <b>PLAY</b>, hold a <b>chord</b>, and wander over the <b>notes</b>. The small letters are your computer's keyboard.</p>
+  <div class="mapbox"><svg id="map" viewBox="0 0 1000 776" role="img" aria-label="Diagram of the FM-1's controls in Hammy. The list below says the same in words."></svg></div>
+  <details><summary>The same as a list</summary><dl id="maplist"></dl></details>
+  <p class="tips">Drag a knob up or down to turn it. Shift-click a key to hold it.</p>
+</section>
+<script>
+(() => {
+  const svg = document.getElementById("map"), list = document.getElementById("maplist");
+  const el = (tag, a, text) => {
+    const e = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    for (const [k, v] of Object.entries(a)) e.setAttribute(k, v);
+    if (text !== undefined) e.textContent = text;
+    return svg.appendChild(e);
+  };
+  const say = (x, y, s, cls) => el("text", { x, y, class: cls }, s);
+  const item = (name, what) => {
+    const dt = document.createElement("dt"), dd = document.createElement("dd");
+    dt.textContent = name; dd.textContent = what; list.append(dt, dd);
+  };
+
+  // switched on with a phone on its side: the FM-1 fills the screen
+  new MutationObserver(() => {
+    if (matchMedia("(orientation: landscape) and (max-height: 500px)").matches)
+      document.querySelector(".devicebox").scrollIntoView({ block: "start" });
+  }).observe(document.getElementById("start"), { attributeFilter: ["hidden"] });
+
+  el("rect", { x: 4, y: 4, width: 992, height: 768, rx: 40, class: "m-body" });
+
+  // knobs: name, what it does, one line more, the list's words
+  [[90, 92, "MASTER", "volume", "", "Volume"],
+   [222, 92, "SELECT", "note sound", "↑ ↓", "Sound of the note keys: music box, dream pulse, e-piano"],
+   [90, 226, "PRESETS", "preset", "changes it all", "Preset: changes everything at once"],
+   [222, 226, "ALGORITHM", "dream", "the band's chords", "Dream: the four chords the band goes round"],
+   [610, 92, "KNOB1", "tempo", "40 to 100", "Tempo, 40 to 100 beats a minute"],
+   [714, 92, "KNOB2", "beats", "drum level", "Beats: how loud the drums are"],
+   [818, 92, "KNOB3", "keys", "band level", "Keys: how loud the bass and piano are"],
+   [922, 92, "KNOB4", "blanket", "muffles it", "Blanket: how muffled everything is"],
+  ].forEach(([x, y, name, what, more, words]) => {
+    say(x, y - 38, name, "m-name");
+    el("circle", { cx: x, cy: y, r: 26, class: "m-ctl" });
+    el("path", { d: `M${x - 11} ${y + 7}A13 13 0 1 1 ${x + 11} ${y + 7}m1 -8l-1 8l-8 -1`, class: "m-turn" });
+    say(x, y + 47, what, "m-what");
+    if (more) say(x, y + 64, more, "m-more");
+    item(name, words);
+  });
+
+  // the screen
+  el("rect", { x: 312, y: 40, width: 216, height: 216, rx: 22, class: "m-screen" });
+  say(420, 112, "who is asleep", "m-scr");
+  say(420, 172, "the chord now", "m-scr");
+  say(420, 196, "> the one coming next", "m-scr");
+
+  // buttons: x, y, width, name, what, key, the list's words
+  const bt = (x, y, w, name, what, key, words) => {
+    el("rect", { x, y, width: w, height: 66, rx: 11, class: what ? "m-ctl" : "m-off" });
+    say(x + w / 2, y + 20, name + (key ? `  ${key}` : ""), "m-name");
+    if (what) { say(x + w / 2, y + 45, what, "m-what"); item(name, words); }
+  };
+  bt(39, 304, 102, "OCT-", "lower", "z", "Note keys an octave lower");
+  bt(171, 304, 102, "OCT+", "higher", "x", "Note keys an octave higher");
+  [["FX", "effect", "", "Next effect"],
+   ["SEL", "key", "", "The key: press it, then a chord key to choose. Press it twice to change between major and minor"],
+   ["ENV", "hamster", "", "The hamster sleeps"], ["LFO", "chicken", "", "The chicken sleeps"],
+   ["EDIT", "bunny", "", "The bunny sleeps"], ["GLO", "kitty", "", "The kitty sleeps"],
+   ["HOME", "reset", "esc", "Back to the first preset and C major"], ["SAVE"], ["ARP", "outfit", "", "Next outfit and scene"],
+   ["SEQ"], ["PLAY", "band", "p", "Band on or off. Lit while the band is off"], ["REC"],
+  ].forEach(([name, what, key, words], i) => bt(560 + (i % 6) * 69.5, 206 + (i > 5 ? 74 : 0), 63, name, what, key, words));
+
+  // the keys: the low twelve are chords (here in C major, where it starts), the rest notes
+  const X0 = 36, Y0 = 392, PITCH = 58, W = 50;
+  const WHITE = ["Fmaj9", "G13", "Am9", "Bm7b5", "Cmaj9", "Dm9", "Em7"], WKEY = "qwertyuiasdfghjk";
+  const BLACK = [[0, "F#m7b5"], [1, "Abmaj7"], [2, "Bb9"], [4, "Db9"], [5, "Ebmaj7"], [7], [8], [9], [11], [12], [14]], BKEY = "1234567890-";
+  el("rect", { x: X0 - 10, y: Y0 - 12, width: PITCH * 7 + 6, height: 368, rx: 18, class: "m-chords" });
+  el("rect", { x: X0 + PITCH * 7 + 0, y: Y0 - 12, width: PITCH * 9 + 2, height: 368, rx: 18, class: "m-notes" });
+  const key = (x, y, h, chord, k) => {
+    el("rect", { x, y, width: W, height: h, rx: 22, class: "m-ctl" });
+    if (chord) say(x + W / 2, y + h / 2 + (h > 100 ? 4 : -2), chord, h > 100 ? "m-chord" : "m-chord m-small");
+    say(x + W / 2, y + h - 16, k, "m-kbd");
+  };
+  BLACK.forEach(([after, chord], i) => key(X0 + (after + 1) * PITCH - W / 2 - 4, Y0, 92, chord, BKEY[i]));
+  for (let i = 0; i < 16; i++) key(X0 + i * PITCH, Y0 + 104, 150, WHITE[i], WKEY[i]);
+  say(X0 + PITCH * 3.5 - 7, Y0 + 290, "CHORDS", "m-zone");
+  say(X0 + PITCH * 3.5 - 7, Y0 + 314, "hold one: the band follows you", "m-what");
+  say(X0 + PITCH * 3.5 - 7, Y0 + 334, "blinking = a good one to play next", "m-more");
+  say(X0 + PITCH * 11.5, Y0 + 290, "NOTES", "m-zone");
+  say(X0 + PITCH * 11.5, Y0 + 314, "every key fits the chord", "m-what");
+  say(X0 + PITCH * 11.5, Y0 + 334, "lit = in the chord, brightest = its root", "m-more");
+  item("Low 12 keys", "Chords: hold one and the band follows you. A blinking key is a good one to play next");
+  item("High 15 keys", "Notes: each one is moved to fit the chord. Lit keys are in the chord, the brightest is its root");
+})();
+</script>

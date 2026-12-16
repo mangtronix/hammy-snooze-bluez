@@ -1,0 +1,10 @@
+.DS_Store
+.venv/
+__pycache__/
+build/
+*.fwsc
+# fm1-base writes the screen reader words here at every build
+/app/web/
+# for firmware hubs, written by every build. Not kept until there is a release: it would claim a screen reader
+# that Hammy does not speak to yet
+/firmware.json

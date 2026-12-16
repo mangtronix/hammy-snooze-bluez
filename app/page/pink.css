@@ -1,0 +1,68 @@
+/* SPDX-License-Identifier: MPL-2.0
+ * Copyright (C) 2026 Michael Ang */
+/* Hammy's browser page: the drawn FM-1 in pink (over fm1-base's web/emu/index.html and web/fm1panel.js, which draw it
+ * dark). The panel's parts are found by the colour fm1panel.js gives them; :where() keeps these weaker than the
+ * lights' own rules (.lit, .dim). */
+:root:root:root {
+  --ground: #fff3f7; --card: #ffffff; --ink: #5a2f44; --muted: #85566c; --rule: #f3cbdb; --accent: #b02e68;
+  --teal: #b02e68; --focus: #8a3ffc; color-scheme: light;
+  --panel-lit: #ff4f93; --panel-lit-ink: #ffffff; --panel-lit-white: #ff5c9c; --panel-lit-black: #ff4f93;
+  --panel-dim: #f9b9d0; --panel-dim-white: #ffc4da; --panel-dim-black: #ffb3cf;
+}
+:where(#panel) [fill="#3a3d42"] { fill: #f7adc8; }                       /* the body */
+:where(#panel) [fill="#26282c"] { fill: #ec8fb1; }                       /* the trays, the knobs' wells */
+:where(#panel) [fill="#1f2124"] { fill: #fff1f6; stroke: #dc7ba0; }      /* the knobs */
+:where(#panel) line { stroke: #c23d78; }                                 /* their pointers */
+:where(#panel) [fill="#2e3135"] { fill: #fff1f6; stroke: #dc7ba0; }      /* the buttons */
+:where(#panel) [fill="#111214"] { fill: #6b3350; }                       /* the screen's bezel */
+:where(#panel) text { fill: #6b2348; }
+:where(#panel) .keyface.white { fill: #fffafc; }
+:where(#panel) .keyface.black { fill: #fde3ec; }
+.lit text.btn { fill: var(--panel-lit-ink); }
+.lit .keyface.white { fill: var(--panel-lit-white); }
+.lit .keyface.black { fill: var(--panel-lit-black); }
+.dim .keyface.white { fill: var(--panel-dim-white); }
+.dim .keyface.black { fill: var(--panel-dim-black); }
+.held .btnface, .held .keyface { stroke: #b02e68; }
+.latched .btnface, .latched .keyface { stroke: #8a3ffc; }
+.start { background: rgba(255, 226, 236, .55); }
+.start button { background: #c22f6d; color: #fff; }
+
+[hidden] { display: none !important; }
+
+/* the diagram under the panel (controls.html) */
+.map { margin: 1.6rem 0 0; }
+.map h2 { font: 700 1.4rem "Barlow Semi Condensed", "Barlow", sans-serif; margin: 0 0 .3rem; }
+.map p { margin: 0 0 .8rem; max-width: 70ch; }
+.map .tips { color: var(--muted); margin: .8rem 0 0; }
+.mapbox { overflow-x: auto; overscroll-behavior-x: contain; }
+.mapbox svg { display: block; width: 100%; min-width: 760px; height: auto; }
+.map text { text-anchor: middle; font-family: "Barlow Semi Condensed", "Arial Narrow", Arial, sans-serif; fill: var(--ink); }
+.map .m-body { fill: #fffafc; stroke: #f0b3ca; stroke-width: 3; }
+.map .m-ctl { fill: #ffffff; stroke: #e08bad; stroke-width: 2; }
+.map .m-off { fill: none; stroke: #ecc3d3; stroke-width: 2; stroke-dasharray: 5 5; }
+.map .m-turn { fill: none; stroke: #e08bad; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.map .m-screen { fill: #ffe0eb; stroke: #6b3350; stroke-width: 5; }
+.map .m-chords { fill: #ffd3e2; }
+.map .m-notes { fill: #e9defa; }
+.map .m-name { font-size: 13px; font-weight: 600; fill: var(--muted); letter-spacing: .03em; }
+.map .m-what { font-size: 17px; font-weight: 700; }
+.map .m-more { font-size: 14px; fill: var(--muted); }
+.map .m-scr { font-size: 17px; font-weight: 600; }
+.map .m-chord { font-size: 15px; font-weight: 700; }
+.map .m-small { font-size: 13px; }
+.map .m-kbd { font: 600 14px ui-monospace, Menlo, monospace; fill: var(--muted); }
+.map .m-zone { font-size: 24px; font-weight: 700; letter-spacing: .06em; }
+.map dl { display: grid; grid-template-columns: max-content 1fr; gap: .25rem 1rem; margin: .6rem 0 0; }
+.map dt { font-weight: 600; }
+.map dd { margin: 0; }
+.map summary { cursor: pointer; margin: .8rem 0 0; }
+
+.foot { max-width: 1040px; margin: 2.4rem auto 0; padding-top: 1rem; border-top: 1px solid var(--rule); color: var(--muted); font-size: .92rem; }
+.foot p { margin: 0 0 .4rem; max-width: 80ch; }
+
+/* a phone on its side: the whole FM-1 fits the height, keys and all */
+@media (orientation: landscape) and (max-height: 500px) {
+  .device { width: calc((100svh - 12px) * 1000 / 640); min-width: 0; margin: 0 auto; }
+  .devicebox { overflow: visible; scroll-margin-top: 6px; }
+}

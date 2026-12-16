@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: MPL-2.0
+# Copyright (C) 2026 Michael Ang
+# Hammy Snooze Bluez's firmware build settings (base/tools/build.py)
+name = "HAMMY"
+title = "Hammy Snooze Bluez"
+id_prefix = "FM-1_17"          # package identity, Hammy's own: dev builds FM-1_1700, releases FM-1_17XXYYZZ
+usb_manufacturer = "mangtronix"
+usb_product = "HAMMY FM-1"
+ble = false                    # no radio: nothing of JieLi's SDK linked but the three packaging files
+o2 = ["core/*.c"]              # the core (wrappers around hammy/src) and the C library bits
+include = ["../hammy/include"]
+device_include = ["inc"]       # stdio.h and string.h: the few calls the core makes (core/compat.c)
+words = "words.tsv"
+gen = ["../tools/bdf2c.py ../fonts/terminus/ter-u16b.bdf ter16 {gen}/font_ter16.h",
+       "../tools/bdf2c.py ../fonts/terminus/ter-u32b.bdf ter32 {gen}/font_ter32.h"]
+tagline = "a lofi lullaby keyboard with a sleeping hamster"
+licence = "MPL-2.0"
+repo = "https://github.com/mangtronix/hammy-snooze-bluez"
+site = "https://mangtronix.github.io/hammy-snooze-bluez/"
+credits = "Built on fm1-base and felucca-bsp (MPL-2.0). Terminus and Barlow fonts (SIL OFL 1.1)."
+author = "Michael Ang"
+description = "Jazz chords on the low keys, notes that always fit on the high keys, a soft band and a sleeping hamster."
+tags = ["synth", "chords"]

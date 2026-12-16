@@ -1,0 +1,5 @@
+/* the page's two families are both Barlow Semi Condensed (SIL OFL 1.1), from this site */
+@font-face { font-family: "Barlow"; font-weight: 400; src: url(fonts/BarlowSemiCondensed-Medium.ttf); font-display: swap; }
+@font-face { font-family: "Barlow"; font-weight: 600 700; src: url(fonts/BarlowSemiCondensed-SemiBold.ttf); font-display: swap; }
+@font-face { font-family: "Barlow Semi Condensed"; font-weight: 600; src: url(fonts/BarlowSemiCondensed-SemiBold.ttf); font-display: swap; }
+@font-face { font-family: "Barlow Semi Condensed"; font-weight: 700; src: url(fonts/BarlowSemiCondensed-Bold.ttf); font-display: swap; }

@@ -1,0 +1,39 @@
+# Hammy Snooze Bluez. `make help` lists the targets.
+.PHONY: help venv base test serve site firmware clean
+PORT ?= 8017
+FWPY := $(CURDIR)/tools/fwpython
+CC ?= cc
+
+help: ## This list
+	@grep -hE '^[a-z]+:.*##' $(MAKEFILE_LIST) | sed 's/:.*## /\t/' | expand -t 12
+
+venv: ## Make .venv with what the builds need (Pillow)
+	python3 -m venv .venv
+	.venv/bin/pip install -r requirements.txt
+
+base: ## Fetch fm1-base and felucca-bsp at their pinned commits
+	git submodule update --init --recursive
+
+test: ## Check the core, then run the firmware in fm1-base's simulator
+	mkdir -p build/gen app/build/test
+	python3 tools/bdf2c.py fonts/terminus/ter-u16b.bdf ter16 build/gen/font_ter16.h
+	python3 tools/bdf2c.py fonts/terminus/ter-u32b.bdf ter32 build/gen/font_ter32.h
+	$(CC) -std=c99 -O1 -g -Wall -Wextra -fsanitize=address,undefined -Ihammy/include -Ibuild/gen \
+		-o build/test_hammy hammy/tests/test_hammy.c hammy/src/hammy.c hammy/src/draw.c hammy/src/gfx.c -lm
+	build/test_hammy
+	cd base && $(FWPY) tools/build.py $(CURDIR)/app --host
+	app/build/host/hammy_host app/tests/basic.txt app/build/test
+
+site: ## Build the website: Hammy playable in the browser (build/site; needs emcc)
+	@command -v emcc >/dev/null || { echo "emcc not found: install Emscripten (brew install emscripten)"; exit 1; }
+	cd base && $(FWPY) tools/build.py $(CURDIR)/app --web
+	python3 tools/site.py
+
+serve: site ## Build the website and serve it on this computer only
+	python3 -m http.server $(PORT) --bind 127.0.0.1 --directory build/site
+
+firmware: ## Build the FM-1 package (app/build/hammy.fwsc; needs the JieLi toolchain, see fm1-base's README)
+	cd base && $(FWPY) tools/build.py $(CURDIR)/app
+
+clean: ## Remove everything built
+	rm -rf build app/build app/web
