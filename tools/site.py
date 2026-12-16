@@ -4,7 +4,7 @@
 """Make Hammy's website (build/site) from fm1-base's browser emulator (app/build/emu, tools/build.py --web): the pink
 FM-1, the diagram of the controls, the credits, and the fonts served from the site itself.
 
-Usage: tools/site.py
+Usage: tools/site.py [VERSION: with the installer of app/build/hammy-VERSION.fwsc]
 """
 import re
 import shutil
@@ -54,9 +54,38 @@ put('<label class="keys">', '<label class="keys" hidden>')
 put('<span class="cpu" id="cpu">', '<span class="cpu" id="cpu" hidden>')
 put('<button id="reset" type="button" aria', '<button id="reset" type="button" hidden aria')
 put("if (prefs.shortcuts === false) shortcuts.checked = false;\n", "")
+# the computer keyboard: two rows of a piano from F, as in mac/main.c (z s x d c ... the chords, q 2 w 3 e ... the notes)
+put(""""qwertyui".split("").forEach((c, i) => KEYMAP["Key" + c.toUpperCase()] = { key: WHITE_K[i] });
+"asdfghjk".split("").forEach((c, i) => KEYMAP["Key" + c.toUpperCase()] = { key: WHITE_K[8 + i] });
+"1234567890".split("").forEach((c, i) => KEYMAP["Digit" + c] = { key: BLACK_K[i] });
+KEYMAP.Minus = { key: BLACK_K[10] };
+Object.assign(KEYMAP, { KeyP: { btn: BTN.PLAY }, KeyO: { btn: BTN.REC }, Escape: { btn: BTN.HOME }, \
+KeyZ: { btn: BTN["OCT-"] }, KeyX: { btn: BTN["OCT+"] } });
+""", """[..."zxcvbnmqwertyuio"].forEach((c, i) => KEYMAP["Key" + c.toUpperCase()] = { key: WHITE_K[i] });
+[..."sdfhj"].forEach((c, i) => KEYMAP["Key" + c.toUpperCase()] = { key: BLACK_K[i] });
+[..."234679"].forEach((c, i) => KEYMAP["Digit" + c] = { key: BLACK_K[5 + i] });
+Object.assign(KEYMAP, { Space: { btn: BTN.PLAY }, Escape: { btn: BTN.HOME }, \
+Minus: { btn: BTN["OCT-"] }, Equal: { btn: BTN["OCT+"] } });
+""")
+# Space is PLAY after a click; on a control reached with Tab it presses that control, as everywhere
+put('c.hit.addEventListener("pointerdown", () => { c.pointerAt = performance.now(); });',
+    'c.hit.addEventListener("pointerdown", () => { c.pointerAt = performance.now(); c.clicked = true; });')
+put("""    if ((e.key !== " " && e.key !== "Enter") || e.metaKey || e.ctrlKey || e.altKey) return;
+    e.preventDefault(); e.stopPropagation();""", """    if ((e.key !== " " && e.key !== "Enter") || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key === " " && c.clicked) return;
+    e.preventDefault(); e.stopPropagation();""")
+put("""  c.hit.addEventListener("blur", () => {
+    let b = false""", """  c.hit.addEventListener("blur", () => {
+    c.clicked = false;
+    let b = false""")
 put("The FM-1's screen. Its text is read out: see Screen Reader, below the panel",
     "The FM-1's screen: who is asleep, the chord now and the one coming next")
-put("</main>\n", "</main>\n" + (PAGE / "footer.html").read_text())
+foot = (PAGE / "footer.html").read_text()
+VERSION = sys.argv[1] if len(sys.argv) > 1 else None
+if VERSION:
+    foot = foot.replace("running here in your browser.\n", "running here in your browser.\n"
+                        '    <a href="install/">Install it on an FM-1</a> (beta) ·\n', 1)
+put("</main>\n", "</main>\n" + foot)
 
 shutil.rmtree(SITE, ignore_errors=True)
 (SITE / "fonts").mkdir(parents=True)
@@ -76,6 +105,9 @@ shutil.copyfile(ROOT / "CREDITS.md", SITE / "licenses/CREDITS.md")
 em = Path(subprocess.run(["em-config", "EMSCRIPTEN_ROOT"], capture_output=True, text=True, check=True).stdout.strip())
 shutil.copyfile(em / "LICENSE", SITE / "licenses/Emscripten.txt")
 shutil.copyfile(em / "system/lib/libc/musl/COPYRIGHT", SITE / "licenses/musl.txt")
+if VERSION:
+    import installer
+    installer.make(SITE, VERSION)
 (SITE / ".nojekyll").write_text("")
 size = sum(f.stat().st_size for f in SITE.rglob("*") if f.is_file())
 print(f"site     {SITE}  ({size // 1024} KB)")

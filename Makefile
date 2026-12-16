@@ -1,6 +1,7 @@
 # Hammy Snooze Bluez. `make help` lists the targets.
-.PHONY: help venv base test shots serve site firmware mac-build mac mac-device mac-test clean
+.PHONY: help venv base test shots serve site firmware release mac-build mac mac-device mac-test clean
 PORT ?= 8017
+VERSION ?= 0.1
 FWPY := $(CURDIR)/tools/fwpython
 CC ?= cc
 
@@ -27,13 +28,16 @@ test: ## Check the core, then run the firmware in fm1-base's simulator
 site: ## Build the website: Hammy playable in the browser (build/site; needs emcc)
 	@command -v emcc >/dev/null || { echo "emcc not found: install Emscripten (brew install emscripten)"; exit 1; }
 	cd base && $(FWPY) tools/build.py $(CURDIR)/app --web
-	python3 tools/site.py
+	$(FWPY) tools/site.py $(if $(wildcard app/build/hammy-$(VERSION).fwsc),$(VERSION))
 
 serve: site ## Build the website and serve it on this computer only
 	python3 -m http.server $(PORT) --bind 127.0.0.1 --directory build/site
 
 firmware: ## Build the FM-1 package (app/build/hammy.fwsc; needs the JieLi toolchain, see fm1-base's README)
 	cd base && $(FWPY) tools/build.py $(CURDIR)/app
+
+release: ## Build the FM-1 package of VERSION (app/build/hammy-VERSION.fwsc); make site then adds the installer
+	cd base && $(FWPY) tools/build.py $(CURDIR)/app --release $(VERSION)
 
 shots: test ## Write the screens and 30 s of the music to build/shots
 	mkdir -p build/shots

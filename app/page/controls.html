@@ -57,23 +57,24 @@
   // buttons: x, y, width, name, what, key, the list's words
   const bt = (x, y, w, name, what, key, words) => {
     el("rect", { x, y, width: w, height: 66, rx: 11, class: what ? "m-ctl" : "m-off" });
-    say(x + w / 2, y + 20, name + (key ? `  ${key}` : ""), "m-name");
-    if (what) { say(x + w / 2, y + 45, what, "m-what"); item(name, words); }
+    say(x + w / 2, y + 20, name, "m-name");
+    if (what) { say(x + w / 2, y + (key ? 40 : 45), what, "m-what"); item(name, words); }
+    if (key) say(x + w / 2, y + 58, key, "m-kbd");
   };
-  bt(39, 304, 102, "OCT-", "lower", "z", "Note keys an octave lower");
-  bt(171, 304, 102, "OCT+", "higher", "x", "Note keys an octave higher");
+  bt(39, 304, 102, "OCT-", "lower", "-", "Note keys an octave lower");
+  bt(171, 304, 102, "OCT+", "higher", "=", "Note keys an octave higher");
   [["FX", "effect", "", "Next effect"],
    ["SEL", "key", "", "The key: press it, then a chord key to choose. Press it twice to change between major and minor"],
    ["ENV", "hamster", "", "The hamster sleeps"], ["LFO", "chicken", "", "The chicken sleeps"],
    ["EDIT", "bunny", "", "The bunny sleeps"], ["GLO", "kitty", "", "The kitty sleeps"],
    ["HOME", "reset", "esc", "Back to the first preset and C major"], ["SAVE"], ["ARP", "outfit", "", "Next outfit and scene"],
-   ["SEQ"], ["PLAY", "band", "p", "Band on or off. Lit while the band is off"], ["REC"],
+   ["SEQ"], ["PLAY", "band", "space", "Band on or off. Lit while the band is off"], ["REC"],
   ].forEach(([name, what, key, words], i) => bt(560 + (i % 6) * 69.5, 206 + (i > 5 ? 74 : 0), 63, name, what, key, words));
 
   // the keys: the low twelve are chords (here in C major, where it starts), the rest notes
   const X0 = 36, Y0 = 392, PITCH = 58, W = 50;
-  const WHITE = ["Fmaj9", "G13", "Am9", "Bm7b5", "Cmaj9", "Dm9", "Em7"], WKEY = "qwertyuiasdfghjk";
-  const BLACK = [[0, "F#m7b5"], [1, "Abmaj7"], [2, "Bb9"], [4, "Db9"], [5, "Ebmaj7"], [7], [8], [9], [11], [12], [14]], BKEY = "1234567890-";
+  const WHITE = ["Fmaj9", "G13", "Am9", "Bm7b5", "Cmaj9", "Dm9", "Em7"], WKEY = "zxcvbnmqwertyuio";
+  const BLACK = [[0, "F#m7b5"], [1, "Abmaj7"], [2, "Bb9"], [4, "Db9"], [5, "Ebmaj7"], [7], [8], [9], [11], [12], [14]], BKEY = "sdfhj234679";
   el("rect", { x: X0 - 10, y: Y0 - 12, width: PITCH * 7 + 6, height: 368, rx: 18, class: "m-chords" });
   el("rect", { x: X0 + PITCH * 7 + 0, y: Y0 - 12, width: PITCH * 9 + 2, height: 368, rx: 18, class: "m-notes" });
   const key = (x, y, h, chord, k) => {

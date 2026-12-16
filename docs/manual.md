@@ -17,8 +17,8 @@ The second column is the computer keyboard, in the browser.
 
 | FM-1 | Computer | What it does |
 |---|---|---|
-| Low 12 keys (F3 to E4) | `q w e r t y u`, `1` to `5` | A jazz chord on that root, gently strummed |
-| High 15 keys (F4 to G5) | `i a s d f g h j k`, `6 7 8 9 0 -` | A note, moved by up to two semitones to fit the chord |
+| Low 12 keys (F3 to E4) | `z s x d c f v b h n j m` | A jazz chord on that root, gently strummed |
+| High 15 keys (F4 to G5) | `q 2 w 3 e 4 r t 6 y 7 u i 9 o` | A note, moved by up to two semitones to fit the chord |
 | PRESETS knob | | Preset: everything at once |
 | ALGORITHM knob | | Dream: the band's four-bar chord loop |
 | SELECT knob | Up / Down | Sound of the note keys: music box, dream pulse, e-piano |
@@ -30,14 +30,15 @@ The second column is the computer keyboard, in the browser.
 | SEL | | The key: shows it; SEL again changes major / minor; a chord key then sets it |
 | ARP | | Next look for the screen |
 | FX | | Next effect |
-| PLAY | `p` | Band on / off. It is off at the start, and the button is lit while it is off |
-| OCT- / OCT+ | `z` `x` | Note keys an octave down / up |
+| PLAY | Space | Band on / off. It is off at the start, and the button is lit while it is off |
+| OCT- / OCT+ | `-` `=` | Note keys an octave down / up |
 | HOME | Esc | Back to the first preset and C major |
 | MASTER | | Volume |
 
 In the browser, drag a knob up or down, or use the scroll wheel. Shift-click
 or right-click holds a key or button down until you click it again. The
-computer keyboard works once you have clicked the panel.
+computer keyboard works once you have clicked the panel, and is laid out like
+a piano in two rows: `z` to `m` with the black keys above them, then `q` to `o`.
 
 A MIDI keyboard on the FM-1's TRS MIDI input plays too: notes below middle C
 choose chords, the rest play notes.
@@ -51,13 +52,13 @@ Key for the others.
 
 | Key | Computer | Chord | Key | Computer | Chord |
 |---|---|---|---|---|---|
-| F | `q` | Fmaj9 | F# | `1` | F#m7b5 |
-| G | `w` | G13 | G# | `2` | Abmaj7 |
-| A | `e` | Am9 | A# | `3` | Bb9 |
-| B | `r` | Bm7b5 | C# | `4` | Db9 |
-| C | `t` | Cmaj9 | D# | `5` | Ebmaj7 |
-| D | `y` | Dm9 | | | |
-| E | `u` | Em7 | | | |
+| F | `z` | Fmaj9 | F# | `s` | F#m7b5 |
+| G | `x` | G13 | G# | `d` | Abmaj7 |
+| A | `c` | Am9 | A# | `f` | Bb9 |
+| B | `v` | Bm7b5 | C# | `h` | Db9 |
+| C | `b` | Cmaj9 | D# | `j` | Ebmaj7 |
+| D | `n` | Dm9 | | | |
+| E | `m` | Em7 | | | |
 
 When you play a chord the band follows you: the bass and the note keys move to
 your chord, and the band stops playing its own chords so yours are the only
