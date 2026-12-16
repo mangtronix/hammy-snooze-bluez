@@ -1,5 +1,5 @@
 // Hammy's names on the drawn FM-1, with the FM-1's own small above them; a control Hammy does not use is faint
-Object.entries({ MASTER: "volume", SELECT: "instrument", PRESETS: "preset", ALGORITHM: "dream", KNOB1: "tempo",
+Object.entries({ MASTER: "volume", SELECT: "instrument", PRESETS: "preset", ALGORITHM: "chords", KNOB1: "tempo",
                  KNOB2: "beats", KNOB3: "keys", KNOB4: "blanket" }).forEach(([fm1, name]) => {
   const k = knobs[fm1], own = k.g.querySelector("text");
   own.setAttribute("class", "btn fm1"); own.setAttribute("font-size", 12); own.setAttribute("y", k.y - k.r - 11);
